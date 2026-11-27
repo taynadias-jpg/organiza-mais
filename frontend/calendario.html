@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendaê | Calendário</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Aplica o tema salvo antes da página aparecer (evita piscar branco).
+    try { document.documentElement.dataset.tema = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro"); } catch (e) {}
+  </script>
+  <script src="js/comum.js" defer></script>
+  <script src="js/calendario.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">Agenda<span>ê</span></a>
+    <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">☰ Menu</button>
+    <nav class="menu" aria-label="Páginas do site">
+      <a href="index.html">Início</a>
+      <a href="tarefas.html">Tarefas</a>
+      <a href="nova-tarefa.html">Nova tarefa</a>
+      <a href="calendario.html">Calendário</a>
+      <a href="materias.html">Matérias</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="cabecalho">
+      <div>
+        <p class="etiqueta">Visão do mês</p>
+        <h1>Calendário de <span>entregas</span></h1>
+        <p class="subtitulo">Clique em um dia para ver as tarefas dele.</p>
+      </div>
+    </section>
+
+    <section class="painel">
+      <div class="calendario-topo">
+        <button type="button" class="secundario" id="mes-anterior" aria-label="Mês anterior">‹</button>
+        <h2 id="nome-mes">...</h2>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="secundario" id="mes-atual">Hoje</button>
+          <button type="button" class="secundario" id="mes-seguinte" aria-label="Próximo mês">›</button>
+        </div>
+      </div>
+      <div class="calendario" id="calendario"></div>
+    </section>
+
+    <section class="painel">
+      <div class="painel-topo">
+        <h2 id="titulo-dia">Tarefas do dia</h2>
+        <a class="botao pequeno" id="link-nova" href="nova-tarefa.html">＋ Tarefa neste dia</a>
+      </div>
+      <div id="tarefas-dia"></div>
+    </section>
+  </main>
+
+  <footer>Agendaê · Um jeito mais leve de cuidar dos seus prazos.</footer>
+</body>
+</html>

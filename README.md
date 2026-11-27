@@ -1,69 +1,125 @@
 # Agendaê
 
-O Agendaê é um projeto que desenvolvi para ajudar na organização das tarefas escolares. A ideia é ter um lugar simples para anotar atividades, colocar a matéria e a data de entrega, e depois conseguir consultar tudo sem precisar ficar procurando em vários lugares.
+O Agendaê é um site para organizar as tarefas escolares. Você cadastra cada atividade com a matéria, a data de entrega e a prioridade, e acompanha tudo em um só lugar: o que está chegando, o que está atrasado e o que já foi feito.
 
-## O que o site faz
+Projeto feito como atividade escolar integrada de **Desenvolvimento de Websites**, **Programação Orientada a Objetos** e **Banco de Dados**.
 
-- Cadastra uma tarefa com título, matéria e data de entrega.
-- Permite colocar uma descrição, se precisar.
-- Mostra as tarefas que já foram cadastradas.
-- Tem uma busca para encontrar uma tarefa pelo nome ou pela matéria.
+## Páginas do site
 
-## Como o projeto foi dividido
+| Página | O que tem |
+|---|---|
+| **Início** (`index.html`) | Lembrete das entregas de hoje e de amanhã, resumo (total, pendentes, atrasadas, concluídas), barra de progresso, próximas entregas e atrasadas |
+| **Tarefas** (`tarefas.html`) | Lista com busca, filtros (situação, matéria, prioridade) e ordenação. Dá para concluir, editar, excluir (com Desfazer) e marcar os itens do checklist |
+| **Nova tarefa** (`nova-tarefa.html`) | Formulário de cadastro e edição, com checklist de passos (subtarefas) |
+| **Calendário** (`calendario.html`) | Visão do mês com as entregas de cada dia |
+| **Matérias** (`materias.html`) | Matérias com cor, quantidade de tarefas e progresso. Dá para criar, editar e excluir |
+| **Sobre** (`sobre.html`) | Explicação do projeto, das tecnologias e das rotas da API |
 
-Para ficar mais fácil de encontrar os arquivos, separei o projeto em três pastas:
-
-### Parte 1 — Banco de dados
-Pasta: `etapa-1-banco-de-dados`
-
-Aqui estão o modelo UML, o arquivo SQL que cria a tabela e o código de conexão com o banco SQLite.
-
-### Parte 2 — Back-end
-Pasta: `etapa-2-backend`
-
-Nesta parte ficam o Python, a classe Tarefa, o DAO e as rotas feitas com Flask. É o back-end que recebe os dados do site e conversa com o banco.
-
-### Parte 3 — Front-end
-Pasta: `etapa-3-frontend`
-
-Aqui está a parte que aparece para quem usa o site:
-- `index.html`: estrutura da página.
-- `css/style.css`: cores e organização visual.
-- `js/app.js`: ações do formulário, busca e comunicação com a API usando Fetch.
+Em todas as páginas: **modo escuro** (botão 🌙 no topo), avisos animados e janela de confirmação antes de editar ou excluir.
 
 ## Como executar
 
-Primeiro, abra um terminal dentro da pasta `etapa-2-backend` e instale as dependências:
+1. Instale o [Python](https://www.python.org/downloads/) (marque a opção **Add Python to PATH** na instalação).
+2. Abra um terminal na pasta do projeto e instale as dependências:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Inicie o servidor:
+
+   ```bash
+   python app.py
+   ```
+
+4. Abra no navegador: **http://127.0.0.1:5000**
+
+O próprio Flask entrega o site e a API, então só precisa de **um** terminal. O banco (`database/agendae.db`) é criado sozinho na primeira vez.
+
+## Testes automáticos
 
 ```bash
-pip install -r requirements.txt
+python -m pytest
 ```
 
-Depois, inicie o servidor Flask:
+Os testes ficam em `tests/test_api.py` e usam um banco temporário, então não apagam suas tarefas.
 
-```bash
-python app.py
-```
-
-Deixe esse terminal aberto. Em outro terminal, na pasta principal do projeto, inicie o servidor do front-end:
-
-```bash
-python -m http.server 5500
-```
-
-Abra no navegador:
+## Organização das pastas
 
 ```
-http://127.0.0.1:5500/frontend/
+organiza-mais/
+├── app.py                  # Inicia o Flask (site + API)
+├── requirements.txt        # Bibliotecas do Python
+├── database/
+│   ├── schema.sql          # Criação das tabelas
+│   └── conexao.py          # Conexão com o SQLite
+├── models/                 # Classes (POO)
+│   ├── tarefa.py
+│   ├── subtarefa.py
+│   └── materia.py
+├── daos/                   # Acesso ao banco (DAO)
+│   ├── tarefa_dao.py
+│   ├── subtarefa_dao.py
+│   └── materia_dao.py
+├── routes/                 # Rotas da API (Flask Blueprint)
+│   ├── tarefa_routes.py
+│   ├── subtarefa_routes.py
+│   └── materia_routes.py
+├── frontend/               # Site (HTML, CSS e JavaScript)
+│   ├── index.html, tarefas.html, nova-tarefa.html,
+│   │   calendario.html, materias.html, sobre.html, 404.html
+│   ├── css/style.css
+│   └── js/                 # comum.js + um arquivo por página
+├── tests/test_api.py       # Testes automáticos
+├── docs/modelo_uml.md      # Diagrama de classes e do banco
+└── entregas/               # Explicação de cada etapa do trabalho
 ```
 
-O Flask precisa continuar funcionando enquanto o site estiver aberto, porque é ele que recebe os cadastros e consulta as tarefas.
+## Banco de dados
 
-## Tecnologias utilizadas
+Três tabelas ligadas por chave estrangeira: uma **matéria** tem várias **tarefas** (1:N) e uma **tarefa** tem várias **subtarefas**, os itens do checklist (1:N). Ao excluir uma tarefa, o checklist dela é apagado junto (`ON DELETE CASCADE`). Veja o diagrama em [`docs/modelo_uml.md`](docs/modelo_uml.md).
 
-- HTML, CSS e JavaScript
+## Rotas da API
+
+| Método | Rota | O que faz |
+|---|---|---|
+| GET | `/api/tarefas` | Lista todas as tarefas |
+| GET | `/api/tarefas/<id>` | Mostra uma tarefa |
+| POST | `/api/tarefas` | Cadastra uma tarefa |
+| PUT | `/api/tarefas/<id>` | Edita uma tarefa |
+| PATCH | `/api/tarefas/<id>/status` | Conclui ou reabre uma tarefa |
+| DELETE | `/api/tarefas/<id>` | Exclui uma tarefa |
+| POST | `/api/tarefas/restaurar` | Coloca de volta uma tarefa excluída (botão Desfazer) |
+| POST | `/api/tarefas/<id>/subtarefas` | Adiciona um item ao checklist |
+| PATCH | `/api/subtarefas/<id>` | Marca ou desmarca um item do checklist |
+| DELETE | `/api/subtarefas/<id>` | Remove um item do checklist |
+| GET | `/api/materias` | Lista as matérias com a contagem de tarefas |
+| POST | `/api/materias` | Cadastra uma matéria |
+| PUT | `/api/materias/<id>` | Edita nome e cor |
+| DELETE | `/api/materias/<id>` | Exclui uma matéria (só se não tiver tarefas) |
+| POST | `/api/materias/restaurar` | Coloca de volta uma matéria excluída (botão Desfazer) |
+
+Exemplo de JSON para cadastrar uma tarefa:
+
+```json
+{
+  "titulo": "Trabalho de História",
+  "materia": "História",
+  "data_entrega": "2026-12-01",
+  "prioridade": "Alta",
+  "descricao": "Capítulo 3",
+  "subtarefas": [{ "texto": "Ler o capítulo" }, { "texto": "Fazer o resumo" }]
+}
+```
+
+Se a matéria ainda não existir, ela é criada automaticamente.
+
+## Tecnologias
+
+- HTML, CSS e JavaScript (Fetch API)
 - Python e Flask
 - SQLite
-- Fetch API
 
-Este projeto foi feito como atividade escolar integrada de Desenvolvimento de Websites, Programação Orientada a Objetos e Banco de Dados.
+## Sobre a publicação na Vercel
+
+O projeto tem um `vercel.json` para publicar na Vercel. Lá o banco SQLite fica numa pasta temporária, então **as tarefas podem sumir** de tempos em tempos. Para apresentar o trabalho, o mais seguro é rodar no computador com `python app.py`.

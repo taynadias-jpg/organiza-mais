@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendaê | Nova tarefa</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Aplica o tema salvo antes da página aparecer (evita piscar branco).
+    try { document.documentElement.dataset.tema = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro"); } catch (e) {}
+  </script>
+  <script src="js/comum.js" defer></script>
+  <script src="js/formulario.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">Agenda<span>ê</span></a>
+    <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">☰ Menu</button>
+    <nav class="menu" aria-label="Páginas do site">
+      <a href="index.html">Início</a>
+      <a href="tarefas.html">Tarefas</a>
+      <a href="nova-tarefa.html">Nova tarefa</a>
+      <a href="calendario.html">Calendário</a>
+      <a href="materias.html">Matérias</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="cabecalho">
+      <div>
+        <p class="etiqueta" id="etiqueta-form">Nova atividade</p>
+        <h1 id="titulo-pagina">Adicionar <span>tarefa</span></h1>
+        <p class="subtitulo">Campos com * são obrigatórios.</p>
+      </div>
+    </section>
+
+    <section class="painel">
+      <form id="form-tarefa" novalidate>
+        <label for="titulo">Nome da tarefa *</label>
+        <input id="titulo" type="text" maxlength="120" placeholder="Ex.: Trabalho de História" required>
+        <div class="campos">
+          <div>
+            <label for="materia">Matéria *</label>
+            <input id="materia" type="text" maxlength="80" list="lista-materias" placeholder="Ex.: História" required autocomplete="off">
+            <datalist id="lista-materias"></datalist>
+          </div>
+          <div>
+            <label for="data_entrega">Data de entrega *</label>
+            <input id="data_entrega" type="date" required>
+          </div>
+        </div>
+        <div class="campos">
+          <div>
+            <label for="prioridade">Prioridade</label>
+            <select id="prioridade">
+              <option>Baixa</option>
+              <option selected>Média</option>
+              <option>Alta</option>
+            </select>
+          </div>
+          <div>
+            <label for="status">Situação</label>
+            <select id="status">
+              <option>Pendente</option>
+              <option>Concluída</option>
+            </select>
+          </div>
+        </div>
+        <label for="descricao">Descrição (opcional)</label>
+        <textarea id="descricao" rows="4" placeholder="Detalhes da atividade, páginas do livro, grupo..."></textarea>
+
+        <label for="novo-item">Checklist (opcional)</label>
+        <p class="dica">Divida a tarefa em passos menores. Ex.: comprar isopor, pintar, montar.</p>
+        <ul class="checklist-form" id="checklist-form"></ul>
+        <div class="checklist-novo">
+          <input id="novo-item" type="text" maxlength="120" placeholder="Escreva um passo e aperte Enter">
+          <button type="button" class="secundario" id="botao-novo-item">＋ Adicionar</button>
+        </div>
+
+        <div class="acoes-form">
+          <button type="submit" id="botao-salvar">＋ Salvar tarefa</button>
+          <a class="botao secundario" href="tarefas.html">Cancelar</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>Agendaê · Um jeito mais leve de cuidar dos seus prazos.</footer>
+</body>
+</html>

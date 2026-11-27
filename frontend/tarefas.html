@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendaê | Minhas tarefas</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Aplica o tema salvo antes da página aparecer (evita piscar branco).
+    try { document.documentElement.dataset.tema = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro"); } catch (e) {}
+  </script>
+  <script src="js/comum.js" defer></script>
+  <script src="js/tarefas.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">Agenda<span>ê</span></a>
+    <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">☰ Menu</button>
+    <nav class="menu" aria-label="Páginas do site">
+      <a href="index.html">Início</a>
+      <a href="tarefas.html">Tarefas</a>
+      <a href="nova-tarefa.html">Nova tarefa</a>
+      <a href="calendario.html">Calendário</a>
+      <a href="materias.html">Matérias</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="cabecalho">
+      <div>
+        <p class="etiqueta">Seu planejamento</p>
+        <h1>Minhas <span>tarefas</span></h1>
+        <p class="subtitulo">Busque, filtre, conclua, edite ou exclua suas atividades.</p>
+      </div>
+      <a class="botao" href="nova-tarefa.html">＋ Nova tarefa</a>
+    </section>
+
+    <section class="painel">
+      <div class="abas" id="abas-status" role="group" aria-label="Filtrar por situação">
+        <button type="button" data-status="todas" class="ativo">Todas</button>
+        <button type="button" data-status="pendentes">Pendentes</button>
+        <button type="button" data-status="atrasadas">Atrasadas</button>
+        <button type="button" data-status="concluidas">Concluídas</button>
+      </div>
+      <div class="filtros">
+        <input id="filtro-texto" type="search" placeholder="Buscar por tarefa, matéria ou descrição..." aria-label="Buscar">
+        <select id="filtro-materia" aria-label="Filtrar por matéria">
+          <option value="">Todas as matérias</option>
+        </select>
+        <select id="filtro-prioridade" aria-label="Filtrar por prioridade">
+          <option value="">Toda prioridade</option>
+          <option>Alta</option>
+          <option>Média</option>
+          <option>Baixa</option>
+        </select>
+        <select id="ordem" aria-label="Ordenar">
+          <option value="data">Entrega mais próxima</option>
+          <option value="prioridade">Maior prioridade</option>
+          <option value="recentes">Cadastradas por último</option>
+          <option value="titulo">Nome (A–Z)</option>
+        </select>
+      </div>
+      <p class="subtitulo" id="contador" style="margin:0 0 12px"></p>
+      <div id="lista-tarefas" aria-live="polite"><p class="vazio">Carregando tarefas...</p></div>
+    </section>
+  </main>
+
+  <footer>Agendaê · Um jeito mais leve de cuidar dos seus prazos.</footer>
+</body>
+</html>

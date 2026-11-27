@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendaê | Sobre o projeto</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Aplica o tema salvo antes da página aparecer (evita piscar branco).
+    try { document.documentElement.dataset.tema = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro"); } catch (e) {}
+  </script>
+  <script src="js/comum.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">Agenda<span>ê</span></a>
+    <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">☰ Menu</button>
+    <nav class="menu" aria-label="Páginas do site">
+      <a href="index.html">Início</a>
+      <a href="tarefas.html">Tarefas</a>
+      <a href="nova-tarefa.html">Nova tarefa</a>
+      <a href="calendario.html">Calendário</a>
+      <a href="materias.html">Matérias</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="cabecalho">
+      <div>
+        <p class="etiqueta">Sobre o projeto</p>
+        <h1>O que é o <span>Agendaê?</span></h1>
+        <p class="subtitulo">Atividade escolar integrada de Desenvolvimento de Websites, Programação Orientada a Objetos e Banco de Dados.</p>
+      </div>
+    </section>
+
+    <section class="painel texto">
+      <h2>Objetivo</h2>
+      <p>O Agendaê ajuda estudantes a organizar as tarefas escolares. Em vez de anotar em vários lugares, a pessoa cadastra cada atividade com a matéria, a data de entrega e a prioridade, e acompanha tudo em um só site: o que está chegando, o que está atrasado e o que já foi feito.</p>
+      <h2>O que dá para fazer</h2>
+      <ul>
+        <li><strong>Início:</strong> resumo com o total de tarefas, pendentes, atrasadas e concluídas, barra de progresso e próximas entregas.</li>
+        <li><strong>Tarefas:</strong> lista com busca, filtros por situação, matéria e prioridade, e ordenação. Cada tarefa pode ser concluída, editada ou excluída.</li>
+        <li><strong>Nova tarefa:</strong> formulário de cadastro, que também serve para editar, com checklist de passos.</li>
+        <li><strong>Calendário:</strong> visão do mês com as entregas de cada dia.</li>
+        <li><strong>Matérias:</strong> cada matéria tem uma cor e mostra quantas tarefas tem e quanto já foi concluído.</li>
+        <li><strong>Extras:</strong> lembrete de entregas de hoje e de amanhã, modo escuro, botão Desfazer depois de excluir e confirmação antes de editar ou excluir.</li>
+      </ul>
+    </section>
+
+    <div class="duas-colunas">
+      <section class="painel texto">
+        <h2>Tecnologias</h2>
+        <ul>
+          <li><strong>Front-end:</strong> HTML, CSS e JavaScript (Fetch API)</li>
+          <li><strong>Back-end:</strong> Python com Flask</li>
+          <li><strong>Banco de dados:</strong> SQLite</li>
+          <li><strong>Organização do código:</strong> classes (Model), DAO e rotas (Blueprint)</li>
+        </ul>
+      </section>
+      <section class="painel texto">
+        <h2>Banco de dados</h2>
+        <p>São três tabelas: <code>materias</code>, <code>tarefas</code> e <code>subtarefas</code>. Uma matéria tem várias tarefas, e uma tarefa tem vários itens de checklist (dois relacionamentos <strong>1:N</strong>, ligados pelas chaves estrangeiras <code>materia_id</code> e <code>tarefa_id</code>). Ao excluir uma tarefa, o checklist dela é apagado junto (<code>ON DELETE CASCADE</code>).</p>
+      </section>
+    </div>
+
+    <section class="painel" style="margin-top:22px">
+      <h2>Rotas da API</h2>
+      <div style="overflow-x:auto">
+        <table class="tabela">
+          <thead><tr><th>Método</th><th>Rota</th><th>O que faz</th></tr></thead>
+          <tbody>
+            <tr><td><span class="metodo">GET</span></td><td><code>/api/tarefas</code></td><td>Lista todas as tarefas</td></tr>
+            <tr><td><span class="metodo">GET</span></td><td><code>/api/tarefas/&lt;id&gt;</code></td><td>Mostra uma tarefa</td></tr>
+            <tr><td><span class="metodo">POST</span></td><td><code>/api/tarefas</code></td><td>Cadastra uma tarefa</td></tr>
+            <tr><td><span class="metodo">PUT</span></td><td><code>/api/tarefas/&lt;id&gt;</code></td><td>Edita uma tarefa</td></tr>
+            <tr><td><span class="metodo">PATCH</span></td><td><code>/api/tarefas/&lt;id&gt;/status</code></td><td>Conclui ou reabre uma tarefa</td></tr>
+            <tr><td><span class="metodo">DELETE</span></td><td><code>/api/tarefas/&lt;id&gt;</code></td><td>Exclui uma tarefa</td></tr>
+            <tr><td><span class="metodo">POST</span></td><td><code>/api/tarefas/restaurar</code></td><td>Coloca de volta uma tarefa excluída (botão Desfazer)</td></tr>
+            <tr><td><span class="metodo">POST</span></td><td><code>/api/tarefas/&lt;id&gt;/subtarefas</code></td><td>Adiciona um item ao checklist</td></tr>
+            <tr><td><span class="metodo">PATCH</span></td><td><code>/api/subtarefas/&lt;id&gt;</code></td><td>Marca ou desmarca um item do checklist</td></tr>
+            <tr><td><span class="metodo">DELETE</span></td><td><code>/api/subtarefas/&lt;id&gt;</code></td><td>Remove um item do checklist</td></tr>
+            <tr><td><span class="metodo">GET</span></td><td><code>/api/materias</code></td><td>Lista as matérias com a contagem de tarefas</td></tr>
+            <tr><td><span class="metodo">POST</span></td><td><code>/api/materias</code></td><td>Cadastra uma matéria</td></tr>
+            <tr><td><span class="metodo">PUT</span></td><td><code>/api/materias/&lt;id&gt;</code></td><td>Edita nome e cor de uma matéria</td></tr>
+            <tr><td><span class="metodo">DELETE</span></td><td><code>/api/materias/&lt;id&gt;</code></td><td>Exclui uma matéria sem tarefas</td></tr>
+            <tr><td><span class="metodo">POST</span></td><td><code>/api/materias/restaurar</code></td><td>Coloca de volta uma matéria excluída (botão Desfazer)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>Agendaê · Um jeito mais leve de cuidar dos seus prazos.</footer>
+</body>
+</html>

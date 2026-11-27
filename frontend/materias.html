@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendaê | Matérias</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Aplica o tema salvo antes da página aparecer (evita piscar branco).
+    try { document.documentElement.dataset.tema = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro"); } catch (e) {}
+  </script>
+  <script src="js/comum.js" defer></script>
+  <script src="js/materias.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">Agenda<span>ê</span></a>
+    <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">☰ Menu</button>
+    <nav class="menu" aria-label="Páginas do site">
+      <a href="index.html">Início</a>
+      <a href="tarefas.html">Tarefas</a>
+      <a href="nova-tarefa.html">Nova tarefa</a>
+      <a href="calendario.html">Calendário</a>
+      <a href="materias.html">Matérias</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="cabecalho">
+      <div>
+        <p class="etiqueta">Suas disciplinas</p>
+        <h1>Minhas <span>matérias</span></h1>
+        <p class="subtitulo">Cada matéria tem uma cor, que aparece nas tarefas e no calendário.</p>
+      </div>
+    </section>
+
+    <section class="painel">
+      <p class="etiqueta" id="etiqueta-materia">Nova matéria</p>
+      <h2 id="titulo-form-materia">Adicionar matéria</h2>
+      <form id="form-materia" novalidate>
+        <div class="campos">
+          <div>
+            <label for="nome-materia">Nome *</label>
+            <input id="nome-materia" type="text" maxlength="80" placeholder="Ex.: Matemática" required>
+          </div>
+          <div>
+            <label for="cor-materia">Cor</label>
+            <input id="cor-materia" type="color" value="#7656c8">
+          </div>
+        </div>
+        <div class="acoes-form">
+          <button type="submit" id="botao-materia">＋ Adicionar matéria</button>
+          <button type="button" class="secundario" id="cancelar-edicao" hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="painel">
+      <h2>Matérias cadastradas</h2>
+      <div class="materias-grade" id="lista-materias"><p class="vazio">Carregando...</p></div>
+    </section>
+  </main>
+
+  <footer>Agendaê · Um jeito mais leve de cuidar dos seus prazos.</footer>
+</body>
+</html>

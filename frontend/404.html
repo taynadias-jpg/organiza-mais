@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendaê | Página não encontrada</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script>
+    // Aplica o tema salvo antes da página aparecer (evita piscar branco).
+    try { document.documentElement.dataset.tema = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro"); } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="/">Agenda<span>ê</span></a>
+  </header>
+  <main class="container">
+    <section class="cabecalho">
+      <div>
+        <p class="etiqueta">Erro 404</p>
+        <h1>Ops, essa página <span>não existe.</span></h1>
+        <p class="subtitulo">Confira o endereço ou volte para o início.</p>
+      </div>
+    </section>
+    <a class="botao" href="/">Voltar para o início</a>
+  </main>
+  <footer>Agendaê · Um jeito mais leve de cuidar dos seus prazos.</footer>
+</body>
+</html>

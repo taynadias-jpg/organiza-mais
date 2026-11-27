@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendaê | Início</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Aplica o tema salvo antes da página aparecer (evita piscar branco).
+    try { document.documentElement.dataset.tema = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro"); } catch (e) {}
+  </script>
+  <script src="js/comum.js" defer></script>
+  <script src="js/inicio.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">Agenda<span>ê</span></a>
+    <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">☰ Menu</button>
+    <nav class="menu" aria-label="Páginas do site">
+      <a href="index.html">Início</a>
+      <a href="tarefas.html">Tarefas</a>
+      <a href="nova-tarefa.html">Nova tarefa</a>
+      <a href="calendario.html">Calendário</a>
+      <a href="materias.html">Matérias</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="cabecalho">
+      <div>
+        <p class="etiqueta">Um passo de cada vez</p>
+        <h1>Suas tarefas,<br><span>em ordem.</span></h1>
+        <p class="subtitulo" id="frase-dia">Veja o que está chegando e o que já foi feito.</p>
+      </div>
+      <a class="botao" href="nova-tarefa.html">＋ Nova tarefa</a>
+    </section>
+
+    <section class="resumos" aria-label="Resumo das tarefas">
+      <a class="resumo" href="tarefas.html"><strong id="total-tarefas">–</strong>tarefas no total</a>
+      <a class="resumo" href="tarefas.html?status=pendentes"><strong id="total-pendentes">–</strong>pendentes</a>
+      <a class="resumo alerta" href="tarefas.html?status=atrasadas"><strong id="total-atrasadas">–</strong>atrasadas</a>
+      <a class="resumo ok" href="tarefas.html?status=concluidas"><strong id="total-concluidas">–</strong>concluídas</a>
+    </section>
+
+    <section class="painel">
+      <p class="etiqueta">Seu progresso</p>
+      <h2>Quanto você já concluiu</h2>
+      <div class="progresso"><div id="barra-progresso" style="width:0%"></div></div>
+      <div class="progresso-texto"><span id="texto-progresso">0% concluído</span><span id="texto-semana"></span></div>
+    </section>
+
+    <div class="duas-colunas">
+      <section class="painel">
+        <div class="painel-topo">
+          <div><p class="etiqueta">Fique de olho</p><h2>Próximas entregas</h2></div>
+          <a href="calendario.html">Ver calendário</a>
+        </div>
+        <ul class="mini-lista" id="lista-proximas"><li>Carregando...</li></ul>
+      </section>
+
+      <section class="painel">
+        <div class="painel-topo">
+          <div><p class="etiqueta">Atenção</p><h2>Atrasadas</h2></div>
+          <a href="tarefas.html?status=atrasadas">Ver todas</a>
+        </div>
+        <ul class="mini-lista" id="lista-atrasadas"><li>Carregando...</li></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>Agendaê · Um jeito mais leve de cuidar dos seus prazos.</footer>
+</body>
+</html>
